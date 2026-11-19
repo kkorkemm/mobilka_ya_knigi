@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart'; // для kDebugMode
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../state/app_state.dart';
+import 'package:yandex_books/api_doc.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -94,6 +96,24 @@ class ProfileScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 12),
               ),
             ),
+
+            // ---------- API документация (только в dev-сборках) ----------
+            if (kDebugMode) ...[
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.api),
+                title: const Text('API документация'),
+                subtitle: const Text(
+                  'Открыть Swagger UI в браузере',
+                  style: TextStyle(fontSize: 12),
+                ),
+                trailing: const Icon(Icons.open_in_new), // Иконка "открыть в браузере"
+                onTap: () async {
+                  // Вызываем функцию, которая сгенерирует HTML и откроет браузер
+                  await openSwaggerInBrowser();
+                },
+              ),
+            ],
           ],
         ),
       ),

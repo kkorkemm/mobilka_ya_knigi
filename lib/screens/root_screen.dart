@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/mini_player.dart';
 import 'ai_assistant_screen.dart';

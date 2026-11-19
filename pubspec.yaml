@@ -11,6 +11,9 @@ dependencies:
     sdk: flutter
   provider: ^6.1.2
   cupertino_icons: ^1.0.8
+  url_launcher: ^6.2.5
+  path_provider: ^2.1.2
+  yaml: ^3.1.2 # Для чтения YAML-файла
 
 dev_dependencies:
   flutter_test:
@@ -23,3 +26,6 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/covers/
+    - docs/openapi.yaml
+    - assets/swagger/swagger-ui.css
+    - assets/swagger/swagger-ui-bundle.js
